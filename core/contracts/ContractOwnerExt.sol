@@ -10,6 +10,10 @@ import "./common/Constants.sol";
 // on ContractOwner's storage and as ContractOwner. Deployed alone it holds no
 // owner, deployer or fee collector, so every function here refuses.
 contract ContractOwnerExt is ContractOwnerStorage {
+    function updateSanctions(address sanctionsList) external onlyDeployer {
+        endpoint.updateSanctions(sanctionsList);
+    }
+
     function withdrawInsurance(uint128 amount, address sendTo)
         external
         onlyOwner
