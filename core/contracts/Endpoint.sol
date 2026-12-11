@@ -564,6 +564,12 @@ contract Endpoint is
         endpointTx = _endpointTx;
     }
 
+    function updateSanctions(address _sanctions) external onlyOwner {
+        // a codeless address would revert every deposit
+        require(_sanctions.code.length > 0, "sanctions has no code");
+        sanctions = ISanctionsList(_sanctions);
+    }
+
     function getEndpointTx() external view returns (address) {
         return endpointTx;
     }
