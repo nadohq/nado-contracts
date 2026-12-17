@@ -125,7 +125,7 @@ contract EndpointTx is EIP712Upgradeable, OwnableUpgradeable, EndpointStorage {
             txn.nonce,
             transaction,
             signedTx.signature,
-            true
+            false
         );
         chargeFee(txn.sender, signedTx.feeX18, txn.productId);
         _recordSubaccount(venue.subaccount);
