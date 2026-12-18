@@ -156,9 +156,11 @@ contract Endpoint is
         requireUnsanctioned(sender);
 
         if (!isValidDepositAmount(subaccount, productId, amount)) {
-            // we cannot revert here, otherwise direct deposit could be blocked when there are
-            // multiple assets awaiting credit but one of them is below the minimum deposit amount.
-            // we can just skip the deposit and continue with the next asset.
+            // a direct deposit sweep skips instead: one small asset must not block the others
+            require(
+                msg.sender.codehash == DIRECT_DEPOSIT_V1_CODEHASH,
+                ERR_DEPOSIT_TOO_SMALL
+            );
             return;
         }
 
