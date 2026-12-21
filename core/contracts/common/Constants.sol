@@ -37,9 +37,12 @@ int128 constant LIQUIDATION_FEE_FRACTION = 500_000_000_000_000_000; // 50%
 
 int128 constant INTEREST_FEE_FRACTION = 200_000_000_000_000_000; // 20%
 
-int256 constant MIN_DEPOSIT_AMOUNT = ONE / 10; // $0.1
+int256 constant MIN_DEPOSIT_AMOUNT = 5 * ONE; // $5
 
 int256 constant MIN_FIRST_DEPOSIT_AMOUNT = 5 * ONE; // $5
+
+// runtime code of every DirectDepositV1 that ContractOwner deploys
+bytes32 constant DIRECT_DEPOSIT_V1_CODEHASH = 0xdc4d0a121383f38c45c95f3432e7aa120391b85cd3146bb4f22aae5d93ef7c8e;
 
 uint32 constant MAX_ISOLATED_SUBACCOUNTS_PER_ADDRESS = 10;
 
